@@ -126,6 +126,20 @@ export default function DashboardPage() {
       </div>
 
       <div className="panel campaign-summary-panel">
+        <div className="panel-head"><div><h2>Public activity</h2>
+          <p>Page opens since tracking began. Repeated opens count; these are not unique visitors. Wish links can also be opened without scanning a QR code.</p>
+        </div></div>
+        <div className="stats-grid">
+          <Stat label="Home page opens (all campaigns)" value={data?.analytics?.home ?? '?'} />
+          <Stat label="Gallery opens (all campaigns)" value={data?.analytics?.gallery ?? '?'} />
+          <Stat label="Wish link opens (this campaign)" value={data?.analytics?.wishOpens ?? '?'} />
+        </div>
+        <div className="table-wrap"><table><thead><tr><th>Wish</th><th>Link opens</th></tr></thead>
+          <tbody>{data?.analytics?.wishes?.map((wish) => <tr key={wish._id}><td>{wish.nickname} <small>#{wish.ornamentCode}</small></td><td>{wish.count}</td></tr>)}</tbody>
+        </table>{data && !data.analytics?.wishes?.length && <div className="empty">No wish link opens recorded yet.</div>}</div>
+      </div>
+
+      <div className="panel campaign-summary-panel">
         <div className="panel-head">
           <div>
             <h2>Foundation overview</h2>

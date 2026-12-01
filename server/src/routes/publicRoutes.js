@@ -5,6 +5,7 @@ import {
 import rateLimit from 'express-rate-limit';
 
 import {
+  recordPageView,
   getPublicWish,
   getPublicWishes,
   getPrivateReservation,
@@ -18,6 +19,7 @@ const router =
 /*
  * Normal public GET requests.
  */
+router.post('/page-views', rateLimit({ windowMs: 60 * 1000, limit: 120, standardHeaders: true, legacyHeaders: false }), recordPageView);
 router.get('/wishes', getPublicWishes);
 router.post('/reservation/view', getPrivateReservation);
 

@@ -1,6 +1,7 @@
 import QRCode from 'qrcode';
 import mongoose from 'mongoose';
 import Wish from '../models/Wish.js';
+import PageView from '../models/PageView.js';
 import User from '../models/User.js';
 import Campaign from '../models/Campaign.js';
 import { createOrnamentCode } from '../utils/codes.js';
@@ -46,7 +47,25 @@ export async function dashboard(req, res) {
     ])
   ]);
 
+  const [publicPages, wishViews] = await Promise.all([
+    PageView.aggregate([{ $match: { page: { $in: ['home', 'gallery'] } } }, { $group: { _id: '$page', count: { $sum: '$count' } } }]),
+    PageView.aggregate([
+      { $match: { page: 'wish', ...aggregateBase } },
+      { $group: { _id: '$wish', count: { $sum: '$count' } } },
+      { $sort: { count: -1, _id: 1 } },
+      { $lookup: { from: 'wishes', localField: '_id', foreignField: '_id', as: 'wish' } },
+      { $unwind: '$wish' },
+      { $project: { count: 1, nickname: '$wish.nickname', ornamentCode: '$wish.ornamentCode' } }
+    ])
+  ]);
+
   res.json({
+    analytics: {
+      home: publicPages.find(row => row._id === 'home')?.count || 0,
+      gallery: publicPages.find(row => row._id === 'gallery')?.count || 0,
+      wishOpens: wishViews.reduce((sum, row) => sum + row.count, 0),
+      wishes: wishViews
+    },
     stats: {
       total,
       available,

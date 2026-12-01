@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 
 import Wish from '../models/Wish.js';
+import PageView from '../models/PageView.js';
 import Campaign from '../models/Campaign.js';
 import EmailVerification from '../models/EmailVerification.js';
 
@@ -45,6 +46,24 @@ export async function getPrivateReservation(req, res) {
     status: wish.status,
     organization
   } });
+}
+
+export async function recordPageView(req, res) {
+  const { page, code } = req.body || {};
+  if (!['home', 'gallery', 'wish'].includes(page)) return res.status(400).json({ message: 'Invalid page.' });
+  let wish = null;
+  if (page === 'wish') {
+    if (typeof code !== 'string' || code.length > 100) return res.status(400).json({ message: 'Invalid wish code.' });
+    wish = await Wish.findOne({ ornamentCode: code, isPublished: true }).select('_id campaign');
+    if (!wish) return res.sendStatus(404);
+  }
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  await PageView.updateOne(
+    { day, page, wish: wish?._id || null },
+    { $inc: { count: 1 }, $setOnInsert: { campaign: wish?.campaign || null } },
+    { upsert: true }
+  );
+  return res.sendStatus(204);
 }
 
 export async function getPublicWishes(req, res) {

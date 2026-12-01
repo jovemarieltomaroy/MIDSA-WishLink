@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+import { api } from './utils/api';
 import {
   BrowserRouter,
   Navigate,
@@ -50,6 +52,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <RouteScrollReset />
+      <PublicPageTracker />
       <AuthProvider>
         <Routes>
           <Route path="/gallery" element={<WishGalleryPage />} />
@@ -171,4 +174,19 @@ export default function App() {
 function LandingOrReservation() {
   const { hash } = useLocation();
   return hash.startsWith('#reservation=') ? <ReservationPage /> : <LandingPage />;
+}
+
+function PublicPageTracker() {
+  const location = useLocation();
+  const lastVisit = useRef('');
+  useEffect(() => {
+    const match = location.pathname.match(/^\/wish\/([^/]+)\/?$/);
+    const page = location.pathname === '/' && !location.hash.startsWith('#reservation=') ? 'home'
+      : location.pathname === '/gallery' ? 'gallery' : match ? 'wish' : null;
+    const visit = `${location.key}:${location.pathname}`;
+    if (!page || lastVisit.current === visit) return;
+    lastVisit.current = visit;
+    api.post('/public/page-views', { page, ...(match ? { code: decodeURIComponent(match[1]) } : {}) }).catch(() => {});
+  }, [location.key, location.pathname, location.hash]);
+  return null;
 }
