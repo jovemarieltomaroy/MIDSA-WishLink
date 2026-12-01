@@ -105,7 +105,7 @@ export default function DashboardPage() {
 
       <div className="stats-grid">
         <Stat
-          label="All wishes"
+          label="Individual wishes"
           value={stats.total || 0}
         />
 
@@ -125,6 +125,8 @@ export default function DashboardPage() {
         />
       </div>
 
+      <div className="panel campaign-summary-panel"><div className="panel-head"><div><h2>Shared Wishlists</h2><p>Shared cards and their gift slots are counted separately from individual wishes.</p></div><Link to="/officer/shared-wishlists" className="text-button">Manage shared wishlists</Link></div><div className="stats-grid"><Stat label="Published wishlist cards" value={data?.sharedStats?.publicCards ?? '—'} /><Stat label="Shared wishlist records" value={data?.sharedStats?.cards ?? '—'} /><Stat label="Total gift slots" value={data?.sharedStats?.total ?? '—'} /><Stat label="Available gift slots" value={data?.sharedStats?.available ?? '—'} /><Stat label="Reserved gift slots" value={data?.sharedStats?.reserved ?? '—'} /><Stat label="Granted gift slots" value={data?.sharedStats?.granted ?? '—'} /></div></div>
+
       <div className="panel campaign-summary-panel">
         <div className="panel-head"><div><h2>Public activity</h2>
           <p>Page opens since tracking began. Repeated opens count; these are not unique visitors. Wish links can also be opened without scanning a QR code.</p>
@@ -133,6 +135,7 @@ export default function DashboardPage() {
           <Stat label="Home page opens (all campaigns)" value={data?.analytics?.home ?? '?'} />
           <Stat label="Gallery opens (all campaigns)" value={data?.analytics?.gallery ?? '?'} />
           <Stat label="Wish link opens (this campaign)" value={data?.analytics?.wishOpens ?? '?'} />
+          <Stat label="Shared wishlist opens (this campaign)" value={data?.analytics?.sharedOpens ?? '?'} />
         </div>
         <div className="table-wrap"><table><thead><tr><th>Wish</th><th>Link opens</th></tr></thead>
           <tbody>{data?.analytics?.wishes?.map((wish) => <tr key={wish._id}><td>{wish.nickname} <small>#{wish.ornamentCode}</small></td><td>{wish.count}</td></tr>)}</tbody>
@@ -145,8 +148,7 @@ export default function DashboardPage() {
             <h2>Foundation overview</h2>
 
             <p>
-              {stats.completionRate || 0}% overall completion for
-              this campaign.
+              {stats.completionRate || 0}% completion for individual wishes in this campaign.
             </p>
           </div>
 

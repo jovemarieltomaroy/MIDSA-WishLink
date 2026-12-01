@@ -128,7 +128,7 @@ export default function CampaignsPage() {
                   </strong>
 
                   <small>
-                    Wishes
+                    Individual wishes
                   </small>
                 </div>
 
@@ -139,7 +139,7 @@ export default function CampaignsPage() {
                   </strong>
 
                   <small>
-                    Granted
+                    Individual wishes granted
                   </small>
                 </div>
 

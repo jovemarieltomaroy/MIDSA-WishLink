@@ -697,7 +697,7 @@ export default function CampaignDetailPage() {
 
       <div className="stats-grid">
         <Stat
-          label="All wishes"
+          label="Individual wishes"
           value={
             stats.total
           }
@@ -734,7 +734,7 @@ export default function CampaignDetailPage() {
 
             <p>
               {stats.completionRate}%
-              of recorded wishes have
+              of recorded individual wishes have
               been granted.
             </p>
           </div>

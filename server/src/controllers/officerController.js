@@ -2,6 +2,9 @@ import QRCode from 'qrcode';
 import mongoose from 'mongoose';
 import Wish from '../models/Wish.js';
 import PageView from '../models/PageView.js';
+import SharedWishlist from '../models/SharedWishlist.js';
+import SharedWishlistItem from '../models/SharedWishlistItem.js';
+import SharedPageView from '../models/SharedPageView.js';
 import User from '../models/User.js';
 import Campaign from '../models/Campaign.js';
 import { createOrnamentCode } from '../utils/codes.js';
@@ -58,12 +61,19 @@ export async function dashboard(req, res) {
       { $project: { count: 1, nickname: '$wish.nickname', ornamentCode: '$wish.ornamentCode' } }
     ])
   ]);
+  const sharedParents = await SharedWishlist.find(base).select('_id status').lean();
+  const sharedViews = await SharedPageView.aggregate([{ $match: aggregateBase }, { $group: { _id: null, count: { $sum: '$count' } } }]);
+  const publicIndividualCards = await Wish.countDocuments({ ...base, isPublished: true, status: { $in: ['available', 'reserved', 'granted'] } });
+  const sharedItems = await SharedWishlistItem.find({ wishlist: { $in: sharedParents.map(entry => entry._id) } }).select('totalSlots reservedSlots grantedSlots active').lean();
+  const sharedTotals = sharedItems.reduce((totals, item) => ({ total: totals.total + item.totalSlots, reserved: totals.reserved + item.reservedSlots, granted: totals.granted + item.grantedSlots, available: totals.available + (item.active ? item.totalSlots - item.reservedSlots - item.grantedSlots : 0) }), { total: 0, reserved: 0, granted: 0, available: 0 });
 
   res.json({
+    sharedStats: { cards: sharedParents.length, publishedCards: sharedParents.filter(entry => entry.status === 'published').length, publicCards: publicIndividualCards + sharedParents.filter(entry => entry.status === 'published').length, ...sharedTotals },
     analytics: {
       home: publicPages.find(row => row._id === 'home')?.count || 0,
       gallery: publicPages.find(row => row._id === 'gallery')?.count || 0,
       wishOpens: wishViews.reduce((sum, row) => sum + row.count, 0),
+      sharedOpens: sharedViews[0]?.count || 0,
       wishes: wishViews
     },
     stats: {

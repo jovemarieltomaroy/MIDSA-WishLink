@@ -3,6 +3,7 @@ import {
 } from 'express';
 
 import rateLimit from 'express-rate-limit';
+import { getPublicShared, recordSharedPageView, requestSharedVerification, verifyShared } from '../controllers/sharedWishlistController.js';
 
 import {
   recordPageView,
@@ -21,6 +22,10 @@ const router =
  */
 router.post('/page-views', rateLimit({ windowMs: 60 * 1000, limit: 120, standardHeaders: true, legacyHeaders: false }), recordPageView);
 router.get('/wishes', getPublicWishes);
+router.get('/shared-wishlists/:code', getPublicShared);
+router.post('/shared-wishlists/:code/page-view', rateLimit({ windowMs: 60000, limit: 120 }), recordSharedPageView);
+router.post('/shared-wishlists/:code/request-verification', rateLimit({ windowMs: 900000, limit: 5 }), requestSharedVerification);
+router.post('/shared-wishlists/:code/verify-reservation', rateLimit({ windowMs: 900000, limit: 20 }), verifyShared);
 router.post('/reservation/view', getPrivateReservation);
 
 router.get(
