@@ -18,7 +18,7 @@ export default function ReservationPage() {
     <main className="reservation-view">
       {error ? <div className="reservation-panel" role="alert">{error}</div> : !reservation ? <div className="reservation-panel" role="status">Loading your reservation...</div> : <>
         <section className="reservation-panel reservation-main">
-          <span className="reservation-badge">{reservation.status === 'granted' ? 'Wish granted' : reservation.status === 'closed' ? 'Reservation closed' : 'Reservation confirmed'}</span>
+          <span className="reservation-badge">{reservation.status === 'granted' ? 'Wish granted' : 'Reservation confirmed'}</span>
           <h1>You're {reservation.nickname}'s holiday donor.</h1>
           <p>Your reservation details are shown below. Contact the team if your plans change.</p>
           <dl className="reservation-details">
@@ -29,7 +29,7 @@ export default function ReservationPage() {
           </dl>
         </section>
         <div className="reservation-side">
-          <section className="reservation-panel"><h2><Gift size={21} /> {reservation.nickname}'s wishlist</h2>{reservation.shared ? <ul>{reservation.lines.map((line, index) => <li key={index}>{line.slots} × {line.name} ({line.quantity} {line.unit} per gift) — {line.status}{line.specifications && `; ${line.specifications}`}{line.instructions && `; ${line.instructions}`}</li>)}</ul> : <><WishlistImage image={reservation.worksheetImage} nickname={reservation.nickname} />{reservation.wishItems?.length > 0 && <ul>{reservation.wishItems.map((item, index) => <li key={index}>{item}</li>)}</ul>}<p>Choose any wish that fits your budget. There is no expectation to fulfill everything.</p></>}</section>
+          <section className="reservation-panel"><h2><Gift size={21} /> {reservation.nickname}'s wishlist</h2><WishlistImage image={reservation.worksheetImage} nickname={reservation.nickname} />{reservation.wishItems?.length > 0 && <ul>{reservation.wishItems.map((item, index) => <li key={index}>{item}</li>)}</ul>}<p>Choose any wish that fits your budget. There is no expectation to fulfill everything.</p></section>
           <section className="reservation-panel"><h2><MapPin size={21} /> Gift drop-off</h2><p>{reservation.organization.dropOffLocation}</p></section>
         </div>
       </>}

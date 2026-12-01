@@ -2,9 +2,6 @@ import crypto from 'crypto';
 
 import Wish from '../models/Wish.js';
 import PageView from '../models/PageView.js';
-import { viewSharedReservation } from './sharedWishlistController.js';
-import SharedWishlist from '../models/SharedWishlist.js';
-import SharedWishlistItem from '../models/SharedWishlistItem.js';
 import Campaign from '../models/Campaign.js';
 import EmailVerification from '../models/EmailVerification.js';
 
@@ -38,10 +35,7 @@ export async function getPrivateReservation(req, res) {
   await releaseExpiredReservations();
   const hash = crypto.createHash('sha256').update(token).digest('hex');
   const wish = await Wish.findOne({ 'donor.reservationAccessHash': hash, status: { $in: ['reserved', 'granted'] } });
-  if (!wish) {
-    const shared = await viewSharedReservation(token);
-    return shared ? res.json({ reservation: shared }) : res.status(404).json({ message: 'This reservation link is invalid or no longer available.' });
-  }
+  if (!wish) return res.status(404).json({ message: 'This reservation link is invalid or no longer available.' });
   const organization = await getPublicOrganizationSettings();
   return res.json({ reservation: {
     nickname: wish.nickname,
@@ -78,28 +72,14 @@ export async function getPublicWishes(req, res) {
   const campaigns = await Campaign.find({ status: 'active', deadline: { $gte: new Date() } }).select('_id');
   const filter = { isPublished: true, campaign: { $in: campaigns.map(campaign => campaign._id) }, status: { $in: ['available', 'reserved', 'granted'] } };
   if (['available', 'reserved', 'granted'].includes(req.query.status)) filter.status = req.query.status;
-  const [wishes, shared] = await Promise.all([
-    Wish.find(filter).select('ornamentCode nickname wishItems ageGroup status campaign reservationExpiresAt createdAt').populate('campaign').sort({ createdAt: -1, _id: -1 }),
-    SharedWishlist.find({ campaign: { $in: campaigns.map(campaign => campaign._id) }, status: 'published' }).select('code name description coverImage campaign createdAt').lean()
+  const [wishes, total] = await Promise.all([
+    Wish.find(filter).select('ornamentCode nickname wishItems ageGroup status campaign reservationExpiresAt').populate('campaign').sort({ createdAt: -1, _id: -1 }).skip((page - 1) * 24).limit(24),
+    Wish.countDocuments(filter),
   ]);
-  const sharedItems = await SharedWishlistItem.find({ wishlist: { $in: shared.map(x => x._id) }, active: true }).select('wishlist totalSlots reservedSlots grantedSlots quantity unit').lean();
-  const cards = wishes.map(wish => {
+  return res.json({ wishes: wishes.map(wish => {
     const safe = publicWish(wish);
-    return { ornamentCode: safe.ornamentCode, nickname: safe.nickname, wishItems: safe.wishItems, status: safe.status, campaign: safe.campaign, campaignState: safe.campaignState, createdAt: wish.createdAt };
-  });
-  for (const entry of shared) {
-    const items = sharedItems.filter(item => String(item.wishlist) === String(entry._id) && item.quantity > 0 && item.unit && item.totalSlots > 0);
-    const totalSlots = items.reduce((sum, item) => sum + item.totalSlots, 0);
-    const reserved = items.reduce((sum, item) => sum + item.reservedSlots, 0);
-    const granted = items.reduce((sum, item) => sum + item.grantedSlots, 0);
-    const available = Math.max(0, totalSlots - reserved - granted);
-    const status = available || !totalSlots ? 'available' : reserved ? 'reserved' : 'granted';
-    if (req.query.status && status !== req.query.status) continue;
-    cards.push({ type: 'shared', ornamentCode: entry.code, nickname: entry.name, description: entry.description, coverImage: entry.coverImage, status, availableSlots: available, totalSlots, createdAt: entry.createdAt });
-  }
-  cards.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt) || String(b.ornamentCode).localeCompare(String(a.ornamentCode)));
-  const total = cards.length;
-  return res.json({ wishes: cards.slice((page - 1) * 24, page * 24), page, total, pages: Math.ceil(total / 24) });
+    return { ornamentCode: safe.ornamentCode, nickname: safe.nickname, wishItems: safe.wishItems, status: safe.status, campaign: safe.campaign, campaignState: safe.campaignState };
+  }), page, total, pages: Math.ceil(total / 24) });
 }
 
 

@@ -28,10 +28,6 @@
 
 ## Included features
 
-Shared Wishlists let an administrator create one organization card and QR code with several independently reservable gift slots. Configure each item's quantity per gift, unit, and slot count before it can be selected. Officers can confirm or release individual reserved slots and extend deadlines. Shared reservations use MongoDB transactions; the MongoDB deployment must support transactions (for example, a replica set). Existing individual wish links and QR codes remain unchanged.
-
-The Shared Wishlists page is available in the officer navigation. New records start as drafts. Add the organization details, beneficiaries and item requirements, then publish when ready. Shared page opens count visits rather than unique people or verified physical QR scans.
-
 - Public QR wish page with nickname and wish only
 - holiday donor reservation form
 - Concurrent/atomic reservation protection

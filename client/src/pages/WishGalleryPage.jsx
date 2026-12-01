@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import PublicLayout from '../components/PublicLayout';
 import QrGiftTag from '../components/QrGiftTag';
 import { api, getErrorMessage } from '../utils/api';
-import '../styles/shared-wishlist.css';
 
 const groups = [
   { status: 'available', title: 'Waiting for a donor', description: 'These wishes are ready for a little holiday kindness.' },
@@ -36,7 +35,7 @@ function WishGroup({ status, title, description }) {
       : result.wishes.length === 0 ? <p className="gallery-empty">{status === 'available' ? 'No wishes waiting for a donor just yet. Check back soon!' : `No ${title.toLowerCase()} wishes yet.`}</p>
       : <>
         <div className="wish-gallery-grid">{result.wishes.map(wish => (
-          wish.type === 'shared' ? <Link key={`shared-${wish.ornamentCode}`} className="shared-gallery-card" to={`/shared-wishlist/${encodeURIComponent(wish.ornamentCode)}`}><span>Shared Wishlist</span>{wish.coverImage ? <img src={wish.coverImage} alt="" /> : <div className="wishlist-image-empty">Photo coming soon</div>}<strong>{wish.nickname}</strong><p>{wish.description}</p><span>{wish.totalSlots ? `${wish.availableSlots} gift slots available` : 'Details coming soon'}</span><span>View Wishlist →</span></Link> : <Link key={wish.ornamentCode} className="gallery-wish-tag" to={`/wish/${encodeURIComponent(wish.ornamentCode)}`} aria-label={`View ${wish.nickname}'s wish`}>
+          <Link key={wish.ornamentCode} className="gallery-wish-tag" to={`/wish/${encodeURIComponent(wish.ornamentCode)}`} aria-label={`View ${wish.nickname}'s wish`}>
             <QrGiftTag showCord nickname={wish.nickname} wishItems={wish.wishItems} code={wish.ornamentCode} idPrefix={`gallery-${wish.ornamentCode}`} value={new URL(`/wish/${encodeURIComponent(wish.ornamentCode)}`, window.location.origin).href} />
           </Link>
         ))}</div>

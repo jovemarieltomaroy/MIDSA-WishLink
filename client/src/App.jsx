@@ -21,8 +21,6 @@ import AppShell from './components/AppShell';
 import RouteScrollReset from './components/RouteScrollReset';
 
 import PublicWishPage from './pages/PublicWishPage';
-import SharedWishlistPage from './pages/SharedWishlistPage';
-import { SharedWishlistsPage, SharedWishlistAdminPage } from './pages/SharedWishlistsPage';
 import LandingPage from './pages/LandingPage';
 import WishGalleryPage from './pages/WishGalleryPage';
 import GrantWishPage from './pages/GrantWishPage';
@@ -58,7 +56,6 @@ export default function App() {
       <AuthProvider>
         <Routes>
           <Route path="/gallery" element={<WishGalleryPage />} />
-          <Route path="/shared-wishlist/:code" element={<SharedWishlistPage />} />
           <Route path="/reservation" element={<ReservationPage />} />
 
           <Route
@@ -106,8 +103,6 @@ export default function App() {
                 <DashboardPage />
               }
             />
-            <Route path="shared-wishlists" element={<SharedWishlistsPage />} />
-            <Route path="shared-wishlists/:id" element={<SharedWishlistAdminPage />} />
 
             <Route
               path="campaigns"
@@ -185,14 +180,12 @@ function PublicPageTracker() {
   const location = useLocation();
   const lastVisit = useRef('');
   useEffect(() => {
-    const shared = location.pathname.match(/^\/shared-wishlist\/([^/]+)\/?$/);
     const match = location.pathname.match(/^\/wish\/([^/]+)\/?$/);
     const page = location.pathname === '/' && !location.hash.startsWith('#reservation=') ? 'home'
       : location.pathname === '/gallery' ? 'gallery' : match ? 'wish' : null;
     const visit = `${location.key}:${location.pathname}`;
-    if ((!page && !shared) || lastVisit.current === visit) return;
+    if (!page || lastVisit.current === visit) return;
     lastVisit.current = visit;
-    if (shared) { api.post(`/public/shared-wishlists/${shared[1]}/page-view`).catch(() => {}); return; }
     api.post('/public/page-views', { page, ...(match ? { code: decodeURIComponent(match[1]) } : {}) }).catch(() => {});
   }, [location.key, location.pathname, location.hash]);
   return null;

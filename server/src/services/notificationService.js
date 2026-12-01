@@ -104,7 +104,7 @@ function smsConfigured() {
  * This does not use SMTP, so it works
  * with Render's free web service.
  */
-export async function sendEmail({
+async function sendEmail({
   to,
   subject,
   html

@@ -18,8 +18,8 @@ export default function CampaignTagDownload({ campaignId, campaignName }) {
     setError('');
     setProgress('Loading wishes...');
     try {
-      const [individual, shared] = await Promise.all([api.get('/officer/wishes', { params: { campaignId } }), api.get('/officer/shared-wishlists', { params: { campaignId } })]);
-      setWishes([...individual.data.wishes, ...shared.data.wishlists.map(entry => ({ _id: entry._id, nickname: entry.name, ornamentCode: entry.code, shared: true }))]);
+      const { data } = await api.get('/officer/wishes', { params: { campaignId } });
+      setWishes(data.wishes);
       setSelected([]);
     } catch (err) {
       setError(getErrorMessage(err));
@@ -38,7 +38,7 @@ export default function CampaignTagDownload({ campaignId, campaignName }) {
       for (const [index, wish] of chosen.entries()) {
         setProgress(`Preparing tag ${index + 1} of ${chosen.length}...`);
         const markup = renderToStaticMarkup(<QrGiftTag
-          value={`${baseUrl}/${wish.shared ? 'shared-wishlist' : 'wish'}/${wish.ornamentCode}`}
+          value={`${baseUrl}/wish/${wish.ornamentCode}`}
           nickname={wish.nickname} code={wish.ornamentCode}
           idPrefix={`export-${index}`} />);
         const svg = new DOMParser().parseFromString(markup, 'image/svg+xml').documentElement;

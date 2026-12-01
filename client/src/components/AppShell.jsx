@@ -139,8 +139,6 @@ export default function AppShell() {
             Wishes
           </NavLink>
 
-          <NavLink to="/officer/shared-wishlists"><TreePine size={18} />Shared Wishlists</NavLink>
-
           <NavLink
             to="/officer/new"
           >
