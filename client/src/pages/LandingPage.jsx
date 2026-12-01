@@ -137,18 +137,19 @@ export default function LandingPage() {
           <div className="brand-section-heading"><span className="brand-kicker">FIND A WISH</span><h2 id="stations-title">holiday giving tree stations</h2></div>
           <div className="brand-scrapbook-grid">
             {[
-              { name: 'MIDSA Wish Tree', location: 'MIDSA Office, ETC Building', image: '/images/midsa-wish-tree.jpg' },
-              { name: 'KASAMA Wish Tree', location: 'KASAMA Office', image: '/images/ced-wish-tree.jpg' },
-              { name: 'CED-SC Wish Tree', location: 'Lobby, College of Education', image: '/images/kasama-wish-tree.jpg' },
-              { name: 'COE-SC Wish Tree', location: '2nd Floor Lobby, College of Engineering', image: '/images/coe-wish-tree.jpg' },
-              { name: 'CSM-SC Wish Tree', location: 'Lobby, College of Science and Mathematics', image: '/images/csm-wish-tree.jpg' },
+              { name: 'MIDSA Wish Tree', location: 'MIDSA Office, ETC Building', image: '/images/midsa-wish-tree.webp' },
+              { name: 'KASAMA Wish Tree', location: 'KASAMA Office', image: '/images/ced-wish-tree.webp' },
+              { name: 'CED-SC Wish Tree', location: 'Lobby, College of Education', image: '/images/kasama-wish-tree.webp' },
+              { name: 'COE-SC Wish Tree', location: '2nd Floor Lobby, College of Engineering', image: '/images/coe-wish-tree.webp' },
+              { name: 'CSM-SC Wish Tree', location: 'Lobby, College of Science and Mathematics', image: '/images/csm-wish-tree.webp' },
+              { name: 'CHS-SC Wish Tree', location: "In front of the CHS Dean's Office, 4th Floor of the SET Building", image: '/images/chs-wish-tree.webp' },
             ].map((station) => (
               <figure className="brand-photo-card" key={station.name}>
                 <div className="brand-station-image"><img src={station.image} alt={`${station.name} at the ${station.location}`} loading="lazy" /></div>
                 <figcaption className="brand-handwritten">{station.name}<span className="brand-station-location">{station.location}</span></figcaption>
               </figure>
             ))}
-            {Array.from({ length: 2 }, (_, index) => (
+            {Array.from({ length: 1 }, (_, index) => (
               <figure className="brand-photo-card" key={index}>
                 <div><Image size={30} strokeWidth={1} /><span>Station photo coming soon</span></div>
                 <figcaption className="brand-handwritten">To be announced</figcaption>
@@ -182,15 +183,15 @@ export default function LandingPage() {
             </div>
             <div className="brand-midsa-collage">
               <figure className="brand-story-photo brand-story-photo-main">
-                <div><img src="/images/meetMIDSA.jpg" alt="MIDSA members gathered for a group photo" loading="lazy" /></div>
+                <div><img src="/images/meetMIDSA.webp" alt="MIDSA members gathered for a group photo" loading="lazy" /></div>
                 <figcaption className="brand-handwritten">MIDSA 2024-2025</figcaption>
               </figure>
               <figure className="brand-story-photo">
-                <div><img src="/images/orgEvent.jpg" alt="MIDSA organization event" loading="lazy" /></div>
+                <div><img src="/images/orgEvent.webp" alt="MIDSA organization event" loading="lazy" /></div>
                 <figcaption className="brand-handwritten">Hudyaka sa MIDSA</figcaption>
               </figure>
               <figure className="brand-story-photo">
-                <div><img src="/images/midsainaction.png" alt="MIDSA members in action" loading="lazy" /></div>
+                <div><img src="/images/midsainaction.webp" alt="MIDSA members in action" loading="lazy" /></div>
                 <figcaption className="brand-handwritten">MIDSA in action</figcaption>
               </figure>
             </div>
@@ -222,15 +223,15 @@ export default function LandingPage() {
           </div>
           <div className="brand-outreach-gallery">
             <figure className="brand-story-photo">
-              <div><img src="/images/preparation.jpg" alt="Preparing for the outreach visit" loading="lazy" /></div>
+              <div><img src="/images/preparation.webp" alt="Preparing for the outreach visit" loading="lazy" /></div>
               <figcaption className="brand-handwritten">Preparing for the visit</figcaption>
             </figure>
             <figure className="brand-story-photo">
-              <div><img src="/images/outreach.jpg" alt="A shared moment during MIDSA's outreach" loading="lazy" /></div>
+              <div><img src="/images/outreach.webp" alt="A shared moment during MIDSA's outreach" loading="lazy" /></div>
              
             </figure>
             <figure className="brand-story-photo">
-              <div><img src="/images/with-community.jpg" alt="MIDSA together with the community" loading="lazy" /></div>
+              <div><img src="/images/with-community.webp" alt="MIDSA together with the community" loading="lazy" /></div>
               <figcaption className="brand-handwritten">Together with the community</figcaption>
             </figure>
           </div>
