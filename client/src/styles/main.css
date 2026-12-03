@@ -1680,6 +1680,40 @@ td a:hover {
   margin-bottom: 18px;
 }
 
+.shared-campaign-list {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.shared-campaign-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper-2);
+}
+
+.shared-campaign-name { flex: 1; min-width: 0; }
+.shared-campaign-name a { font-weight: 700; color: var(--primary); overflow-wrap: anywhere; }
+.shared-campaign-name span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+.shared-campaign-status { padding: 5px 10px; border-radius: 20px; background: #eee8da; color: #675b46; font-size: 12px; font-weight: 700; }
+.shared-campaign-status-published { background: #e4f2e7; color: #086747; }
+.shared-campaign-status-archived { background: #ececea; color: #626662; }
+.shared-campaign-action { flex-shrink: 0; }
+.shared-campaign-empty { margin: 0; color: var(--muted); }
+
+@media (max-width: 600px) {
+  .shared-campaign-panel .panel-head { align-items: flex-start; flex-direction: column; }
+  .shared-campaign-item { flex-wrap: wrap; gap: 10px; }
+  .shared-campaign-name { flex-basis: calc(100% - 90px); }
+  .shared-campaign-action { width: 100%; justify-content: center; }
+}
+
 .summary-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
