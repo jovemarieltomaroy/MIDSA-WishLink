@@ -1,4 +1,5 @@
 import express from 'express';
+import { listShared, createShared, getSharedAdmin, updateShared, updateSharedPhoto, saveItem, changeSharedLine, extendSharedDeadline } from '../controllers/sharedWishlistController.js';
 
 import {
   protect,
@@ -34,6 +35,15 @@ const router =
 router.use(
   protect
 );
+router.get('/shared-wishlists', listShared);
+router.post('/shared-wishlists', adminOnly, createShared);
+router.get('/shared-wishlists/:id', getSharedAdmin);
+router.patch('/shared-wishlists/:id', adminOnly, updateShared);
+router.post('/shared-wishlists/:id/photos', adminOnly, updateSharedPhoto);
+router.post('/shared-wishlists/:id/items', adminOnly, saveItem);
+router.put('/shared-wishlists/:id/items/:itemId', adminOnly, saveItem);
+router.post('/shared-wishlists/:id/reservations/:reservationId/lines/:lineId', changeSharedLine);
+router.patch('/shared-wishlists/:id/reservations/:reservationId/deadline', extendSharedDeadline);
 
 /*
  * Dashboard

@@ -1,0 +1,9 @@
+﻿.shared-page { max-width: 1050px; margin: 32px auto; padding: 0 20px; display: grid; gap: 22px; color: #243e32; }
+.shared-page .panel { padding: 26px; }
+.shared-page h1, .shared-page h2, .shared-page h3 { color: #07553d; }
+.shared-cover { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; margin-top: 18px; }
+.shared-photos { display: flex; gap: 10px; overflow-x: auto; }.shared-photos img { width: 140px; height: 100px; object-fit: cover; border-radius: 8px; }
+.shared-friends { padding: 0; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }.shared-friends li { background: #edf5ec; padding: 6px 12px; border-radius: 18px; }.shared-friends img { width: 28px; height: 28px; object-fit: cover; border-radius: 50%; vertical-align: middle; margin-right: 6px; }
+.shared-items { display: grid; gap: 12px; margin: 20px 0; }.shared-item { display: flex; gap: 16px; padding: 18px; border: 1px solid #d5e5d9; border-radius: 12px; }.shared-item img { width: 90px; height: 90px; object-fit: cover; border-radius: 8px; }.shared-item h3 { margin-top: 0; }.shared-item p { margin: 7px 0; }.shared-item select { margin-left: 8px; }
+.shared-form { display: grid; gap: 14px; max-width: 550px; }.shared-form label { display: grid; gap: 5px; }.shared-form input, .shared-form select { min-height: 44px; padding: 8px; border: 1px solid #c9d9cd; border-radius: 8px; }
+.shared-gallery-card { display: grid; gap: 8px; padding: 20px; background: #fffcf4; color: #243e32; border: 1px solid #d5e5d9; border-radius: 14px; text-decoration: none; }.shared-gallery-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
