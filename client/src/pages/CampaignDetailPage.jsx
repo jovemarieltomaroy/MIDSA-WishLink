@@ -52,6 +52,19 @@ export default function CampaignDetailPage() {
     setData
   ] = useState(null);
 
+  const [sharedWishlists, setSharedWishlists] = useState(null);
+  const [sharedError, setSharedError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    setSharedWishlists(null);
+    setSharedError('');
+    api.get('/officer/shared-wishlists', { params: { campaignId: id } })
+      .then(({ data: result }) => { if (active) setSharedWishlists(result.wishlists); })
+      .catch(err => { if (active) setSharedError(getErrorMessage(err)); });
+    return () => { active = false; };
+  }, [id]);
+
   const [
     form,
     setForm
@@ -872,6 +885,32 @@ export default function CampaignDetailPage() {
             </div>
           )}
         </div>
+      </div>
+
+      <div className="panel shared-campaign-panel">
+        <div className="panel-head">
+          <div>
+            <h2>Shared Wishlists</h2>
+            <p>Collective wishlists are listed separately from individual wishes.</p>
+          </div>
+          <Link to="/officer/shared-wishlists" className="text-button">Manage shared wishlists</Link>
+        </div>
+        {sharedError ? <p role="alert">{sharedError}</p> : sharedWishlists === null ? <p role="status">Loading shared wishlists...</p> : sharedWishlists.length ? (
+          <ul className="shared-campaign-list">
+            {sharedWishlists.map(wishlist => (
+              <li className="shared-campaign-item" key={wishlist._id}>
+                <div className="shared-campaign-name">
+                  <Link to={`/officer/shared-wishlists/${wishlist._id}`}>{wishlist.name}</Link>
+                  <span>Shared Wishlist</span>
+                </div>
+                <span className={`shared-campaign-status shared-campaign-status-${wishlist.status}`}>
+                  {wishlist.status === 'published' ? 'Published' : wishlist.status === 'archived' ? 'Archived' : 'Draft'}
+                </span>
+                <Link className="secondary-button shared-campaign-action" to={`/officer/shared-wishlists/${wishlist._id}`}>View wishlist</Link>
+              </li>
+            ))}
+          </ul>
+        ) : <p className="shared-campaign-empty">No shared wishlists have been added to this campaign yet.</p>}
       </div>
 
       {canEditSettings &&

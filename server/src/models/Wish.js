@@ -135,6 +135,8 @@ const wishSchema =
         default: ''
       },
 
+      gender: { type: String, trim: true, default: '' },
+
       ornamentCode: {
         type: String,
         unique: true,

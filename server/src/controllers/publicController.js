@@ -218,6 +218,8 @@ function publicWish(
     ageGroup:
       wish.ageGroup,
 
+    gender: wish.gender,
+
     status:
       wish.status,
 

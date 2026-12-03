@@ -27,7 +27,7 @@ export default function WishDetailPage() {
   const [savingProfile, setSavingProfile] = useState(false);
   const [editingDetails, setEditingDetails] = useState(false);
   const [savingDetails, setSavingDetails] = useState(false);
-  const [details, setDetails] = useState({ nickname: '', ageGroup: '', partnerFoundation: '', notes: '' });
+  const [details, setDetails] = useState({ nickname: '', ageGroup: '', gender: '', partnerFoundation: '', notes: '' });
 
   async function load() {
     try {
@@ -41,7 +41,7 @@ export default function WishDetailPage() {
         response.data.wish;
 
       setWish(loadedWish);
-      setDetails({ nickname: loadedWish.nickname || '', ageGroup: loadedWish.ageGroup || '', partnerFoundation: loadedWish.partnerFoundation || '', notes: loadedWish.notes || '' });
+      setDetails({ nickname: loadedWish.nickname || '', ageGroup: loadedWish.ageGroup || '', gender: loadedWish.gender || '', partnerFoundation: loadedWish.partnerFoundation || '', notes: loadedWish.notes || '' });
       setChildProfile(loadedWish.childProfile || {});
 
       if (
@@ -292,13 +292,14 @@ export default function WishDetailPage() {
                 Wish details
               </h2>
             </div>
-            {!editingDetails && <button type="button" className="text-button" onClick={() => { setError(''); setNotice(''); setDetails({ nickname: wish.nickname || '', ageGroup: wish.ageGroup || '', partnerFoundation: wish.partnerFoundation || '', notes: wish.notes || '' }); setEditingDetails(true); }}>Edit details</button>}
+            {!editingDetails && <button type="button" className="text-button" onClick={() => { setError(''); setNotice(''); setDetails({ nickname: wish.nickname || '', ageGroup: wish.ageGroup || '', gender: wish.gender || '', partnerFoundation: wish.partnerFoundation || '', notes: wish.notes || '' }); setEditingDetails(true); }}>Edit details</button>}
           </div>
 
           {editingDetails ? (
             <form className="wish-details-editor" onSubmit={saveDetails}>
               <label>Nickname<input required value={details.nickname} onChange={event => setDetails({ ...details, nickname: event.target.value })} /></label>
               <label>Age group<input value={details.ageGroup} onChange={event => setDetails({ ...details, ageGroup: event.target.value })} /></label>
+              <label>Gender<input value={details.gender} onChange={event => setDetails({ ...details, gender: event.target.value })} /></label>
               <label>Partner foundation<input required value={details.partnerFoundation} onChange={event => setDetails({ ...details, partnerFoundation: event.target.value })} /></label>
               <label>Officer notes<textarea rows="4" value={details.notes} onChange={event => setDetails({ ...details, notes: event.target.value })} /></label>
               <div className="wish-details-actions"><button type="submit" className="primary-button" disabled={savingDetails}>{savingDetails ? 'Saving?' : 'Save details'}</button><button type="button" className="text-button" disabled={savingDetails} onClick={() => setEditingDetails(false)}>Cancel</button></div>
@@ -346,6 +347,8 @@ export default function WishDetailPage() {
                   'Not specified'}
               </dd>
             </div>
+
+            <div><dt>Gender</dt><dd>{wish.gender || 'Not specified'}</dd></div>
 
             <div>
               <dt>

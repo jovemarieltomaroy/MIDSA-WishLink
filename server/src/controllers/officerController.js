@@ -134,7 +134,7 @@ export async function createWish(req, res) {
   let childProfile;
   try { childProfile = cleanChildProfile(req.body.childProfile); }
   catch (error) { return res.status(400).json({ message: error.message }); }
-  const { campaignId, nickname, partnerFoundation, notes, ageGroup } = req.body;
+  const { campaignId, nickname, partnerFoundation, notes, ageGroup, gender } = req.body;
   if (!campaignId) return res.status(400).json({ message: 'Please choose a campaign.' });
   if (!nickname || !partnerFoundation) {
     return res.status(400).json({ message: 'Nickname and partner foundation are required.' });
@@ -156,6 +156,7 @@ export async function createWish(req, res) {
     wishItems: [],
     notes: notes?.trim() || '',
     ageGroup: ageGroup?.trim() || '',
+    gender: gender?.trim() || '',
     ornamentCode: code,
     isPublished: true,
     history: [{
@@ -183,7 +184,7 @@ export async function updateWish(req, res) {
       return res.status(400).json({ message: 'Nickname and partner foundation are required.' });
     }
   }
-  const allowed = ['nickname', 'partnerFoundation', 'wishItems', 'notes', 'ageGroup'];
+  const allowed = ['nickname', 'partnerFoundation', 'wishItems', 'notes', 'ageGroup', 'gender'];
   if (childProfile) wish.childProfile = childProfile;
   for (const key of allowed) if (req.body[key] !== undefined) wish[key] = req.body[key];
 

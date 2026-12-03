@@ -100,6 +100,7 @@ export default function NewWishPage() {
     nickname: '',
     partnerFoundation: '',
     ageGroup: '',
+    gender: '',
     notes: '',
     childProfile: {},
   });
@@ -177,6 +178,7 @@ export default function NewWishPage() {
 
             ageGroup:
               form.ageGroup.trim(),
+            gender: form.gender.trim(),
 
             notes:
               form.notes.trim(),
@@ -365,6 +367,8 @@ export default function NewWishPage() {
                 placeholder="e.g. 8–10"
               />
             </label>
+
+            <label className="new-wish-field"><span>Gender <span className="new-wish-optional">(optional)</span></span><input type="text" value={form.gender} onChange={event => set('gender', event.target.value)} placeholder="e.g. Girl" /></label>
 
             {/* Foundation */}
             <label className="new-wish-field new-wish-full">
