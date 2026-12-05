@@ -84,10 +84,6 @@ export default function CampaignsPage() {
               key={campaign._id}
             >
               <div className="campaign-card-top">
-                <div className="campaign-icon">
-
-                </div>
-
                 <div
                   className={`campaign-status campaign-${campaign.status}`}
                 >

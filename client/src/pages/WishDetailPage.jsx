@@ -397,7 +397,7 @@ export default function WishDetailPage() {
           <div className="panel-head">
             <div>
               <h2>
-                holiday donor commitment
+                Holiday Donor Commitment
               </h2>
 
               <p>
